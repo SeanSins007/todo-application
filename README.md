@@ -1,7 +1,6 @@
-
 # My Daily Tasks
 
-A responsive Todo Application built using HTML, Tailwind CSS and Custom CSS.
+A responsive, static Todo Application built using HTML, Tailwind CSS, and Custom CSS.
 
 ## Features
 
@@ -14,7 +13,7 @@ A responsive Todo Application built using HTML, Tailwind CSS and Custom CSS.
 - Task completion checkboxes
 - Edit and Delete buttons
 - Dark gradient user interface
-- Responsive layout for desktop, tablet and mobile
+- Responsive layout for desktop, tablet, and mobile
 - Header navigation with smooth scrolling
 
 ## Technologies Used
@@ -32,10 +31,14 @@ todo-application/
 │
 ├── index.html
 ├── css/
-│   └── style.css
+│   └── app-style.css
 │
 └── README.md
 ```
+
+## Note
+
+This is a static application developed as part of the DigiSkills Full Stack Development with MERN course. The form and buttons are design elements and do not have functional JavaScript behavior.
 
 ## Author
 
