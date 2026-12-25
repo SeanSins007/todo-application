@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- === DOCUMENT SETUP === -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Daily Tasks</title>
+
+    <!-- === TAILWIND CSS === -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- === CUSTOM CSS === -->
+
+    <link rel="stylesheet" href="css/app-style.css">
+
+</head>
+
+<body class="min-h-screen font-sans">
+
+    <!-- === HEADER === -->
+
+    <header class="app-header text-center px-4 py-8">
+
+        <h1 class="text-3xl font-bold text-white">
+            My Daily Tasks
+        </h1>
+
+        <p class="text-gray-300 mt-2">
+            Organize your day, one task at a time.
+        </p>
+
+
+        <!-- === HEADER NAVIGATION === -->
+
+        <nav class="main-nav flex flex-wrap justify-center gap-3 mt-6"
+             aria-label="Task navigation">
+
+            <a href="#all-tasks" class="nav-link">
+                All Tasks
+            </a>
+
+            <a href="#active-tasks" class="nav-link">
+                Active Tasks
+            </a>
+
+            <a href="#completed-tasks" class="nav-link">
+                Completed Tasks
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- === MAIN CONTENT === -->
+
+    <main class="page-container w-full max-w-5xl mx-auto px-5 py-8">
+
+
+        <!-- === ADD TASK FORM === -->
+
+        <section class="content-card p-6 rounded-xl mb-8">
+
+            <h2 class="text-xl font-bold mb-5">
+                Add a New Task
+            </h2>
+
+            <form class="task-form flex flex-col gap-4">
+
+                <!-- Task Title -->
+
+                <div class="flex flex-col gap-2">
+
+                    <label for="task-title">
+                        Task Title:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="task-title"
+                        name="task-title"
+                        placeholder="Enter your task"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Due Date -->
+
+                <div class="flex flex-col gap-2">
+
+                    <label for="due-date">
+                        Due Date:
+                    </label>
+
+                    <input
+                        type="date"
+                        id="due-date"
+                        name="due-date"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Priority -->
+
+                <div class="flex flex-col gap-2">
+
+                    <label for="priority">
+                        Priority:
+                    </label>
+
+                    <select id="priority" name="priority">
+
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Add Button -->
+
+                <button type="submit" class="add-task-btn w-full">
+                    Add Task
+                </button>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- === ALL TASKS SECTION === -->
+
+        <section id="all-tasks"
+                 class="content-card p-6 rounded-xl mb-8">
+
+            <div class="section-heading">
+
+                <h2 class="text-xl font-bold">
+                    All Tasks
+                </h2>
+
+                <span class="task-count">
+                    5 Tasks
+                </span>
+
+            </div>
+
+
+            <!-- === TASK FILTER BUTTONS === -->
+
+            <div class="filter-buttons flex flex-wrap gap-3 mb-6">
+
+                <button type="button" class="filter-btn active">
+                    All
+                </button>
+
+                <button type="button" class="filter-btn">
+                    Active
+                </button>
+
+                <button type="button" class="filter-btn">
+                    Completed
+                </button>
+
+            </div>
+
+
+            <!-- === ALL TASK LIST === -->
+
+            <ul class="task-list flex flex-col gap-3">
+
+
+                <!-- Task 1 -->
+
+                <li class="task-item flex flex-wrap items-center gap-3 p-4 rounded-lg">
+
+                    <input type="checkbox" id="all-task1">
+
+                    <label for="all-task1" class="flex-1 font-medium">
+                        Complete HTML Assignment
+                    </label>
+
+                    <span class="priority-high">High</span>
+
+                    <span class="due-date">
+                        Due: 2026-12-26
+                    </span>
+
+                    <button type="button" class="edit-btn">
+                        Edit
+                    </button>
+
+                    <button type="button" class="delete-btn">
+                        Delete
+                    </button>
+
+                </li>
+
+
+                <!-- Task 2 -->
+
+                <li class="task-item flex flex-wrap items-center gap-3 p-4 rounded-lg">
+
+                    <input type="checkbox" id="all-task2">
+
+                    <label for="all-task2" class="flex-1 font-medium">
+                        Learn CSS Fundamentals
+                    </label>
+
+                    <span class="priority-medium">Medium</span>
+
+                    <span class="due-date">
+                        Due: 2026-12-27
+                    </span>
+
+                    <button type="button" class="edit-btn">Edit</button>
+
+                    <button type="button" class="delete-btn">Delete</button>
+
+                </li>
+
+
+                <!-- Task 3 -->
+
+                <li class="task-item flex flex-wrap items-center gap-3 p-4 rounded-lg">
+
+                    <input type="checkbox" id="all-task3" checked>
+
+                    <label for="all-task3" class="flex-1 font-medium completed">
+                        Practice HTML Tags
+                    </label>
+
+                    <span class="priority-low">Low</span>
+
+                    <span class="due-date">
+                        Due: 2026-12-23
+                    </span>
+
+                    <button type="button" class="edit-btn">Edit</button>
+
+                    <button type="button" class="delete-btn">Delete</button>
+
+                </li>
+
+
+                <!-- Task 4 -->
+
+                <li class="task-item flex flex-wrap items-center gap-3 p-4 rounded-lg">
+
+                    <input type="checkbox" id="all-task4">
+
+                    <label for="all-task4" class="flex-1 font-medium">
+                        Create a GitHub Repository
+                    </label>
+
+                    <span class="priority-high">High</span>
+
+                    <span class="due-date">
+                        Due: 2026-12-28
+                    </span>
+
+                    <button type="button" class="edit-btn">Edit</button>
+
+                    <button type="button" class="delete-btn">Delete</button>
+
+                </li>
+
+
+                <!-- Task 5 -->
+
+                <li class="task-item flex flex-wrap items-center gap-3 p-4 rounded-lg">
+
+                    <input type="checkbox" id="all-task5">
+
+                    <label for="all-task5" class="flex-1 font-medium">
+                        Practice Tailwind CSS
+                    </label>
+
+                    <span class="priority-medium">Medium</span>
+
+                    <span class="due-date">
+                        Due: 2026-12-29
+                    </span>
+
+                    <button type="button" class="edit-btn">Edit</button>
+
+                    <button type="button" class="delete-btn">Delete</button>
+
+                </li>
+
+            </ul>
+
+        </section>
+
+
+
+        <!-- === ACTIVE TASKS SECTION === -->
+
+        <section id="active-tasks"
+                 class="content-card p-6 rounded-xl mb-8">
+
+            <div class="section-heading">
+
+                <h2 class="text-xl font-bold">
+                    Active Tasks
+                </h2>
+
+                <span class="task-count active-count">
+                    4 Tasks
+                </span>
+
+            </div>
+
+
+            <!-- === ACTIVE TASK LIST === -->
+
+            <ul class="task-list flex flex-col gap-3">
+
+
+                <!-- Active Task 1 -->
+
+                <li class="task-item flex flex-wrap items-center gap-3 p-4 rounded-lg">
+
+                    <input type="checkbox" id="active-task1">
+
+                    <label for="active-task1" class="flex-1 font-medium">
+                        Complete HTML Assignment
+                    </label>
+
+                    <span class="priority-high">High</span>
+
+                    <span class="due-date">
+                        Due: 2026-12-26
+                    </span>
+
+                    <button type="button" class="edit-btn">Edit</button>
+
+                    <button type="button" class="delete-btn">Delete</button>
+
+                </li>
+
+
+                <!-- Active Task 2 -->
+
+                <li class="task-item flex flex-wrap items-center gap-3 p-4 rounded-lg">
+
+                    <input type="checkbox" id="active-task2">
+
+                    <label for="active-task2" class="flex-1 font-medium">
+                        Learn CSS Fundamentals
+                    </label>
+
+                    <span class="priority-medium">Medium</span>
+
+                    <span class="due-date">
+                        Due: 2026-12-27
+                    </span>
+
+                    <button type="button" class="edit-btn">Edit</button>
+
+                    <button type="button" class="delete-btn">Delete</button>
+
+                </li>
+
+
+                <!-- Active Task 3 -->
+
+                <li class="task-item flex flex-wrap items-center gap-3 p-4 rounded-lg">
+
+                    <input type="checkbox" id="active-task3">
+
+                    <label for="active-task3" class="flex-1 font-medium">
+                        Create a GitHub Repository
+                    </label>
+
+                    <span class="priority-high">High</span>
+
+                    <span class="due-date">
+                        Due: 2026-12-28
+                    </span>
+
+                    <button type="button" class="edit-btn">Edit</button>
+
+                    <button type="button" class="delete-btn">Delete</button>
+
+                </li>
+
+
+                <!-- Active Task 4 -->
+
+                <li class="task-item flex flex-wrap items-center gap-3 p-4 rounded-lg">
+
+                    <input type="checkbox" id="active-task4">
+
+                    <label for="active-task4" class="flex-1 font-medium">
+                        Practice Tailwind CSS
+                    </label>
+
+                    <span class="priority-medium">Medium</span>
+
+                    <span class="due-date">
+                        Due: 2026-12-29
+                    </span>
+
+                    <button type="button" class="edit-btn">Edit</button>
+
+                    <button type="button" class="delete-btn">Delete</button>
+
+                </li>
+
+            </ul>
+
+        </section>
+
+
+
+        <!-- === COMPLETED TASKS SECTION === -->
+
+        <section id="completed-tasks"
+                 class="content-card p-6 rounded-xl mb-8">
+
+            <div class="section-heading">
+
+                <h2 class="text-xl font-bold">
+                    Completed Tasks
+                </h2>
+
+                <span class="task-count completed-count">
+                    1 Task
+                </span>
+
+            </div>
+
+
+            <!-- === COMPLETED TASK LIST === -->
+
+            <ul class="task-list">
+
+                <li class="task-item flex flex-wrap items-center gap-3 p-4 rounded-lg">
+
+                    <input type="checkbox" id="completed-task1" checked>
+
+                    <label for="completed-task1" class="flex-1 font-medium completed">
+                        Practice HTML Tags
+                    </label>
+
+                    <span class="priority-low">Low</span>
+
+                    <span class="due-date">
+                        Due: 2026-12-23
+                    </span>
+
+                    <button type="button" class="edit-btn">Edit</button>
+
+                    <button type="button" class="delete-btn">Delete</button>
+
+                </li>
+
+            </ul>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- === FOOTER === -->
+
+    <footer class="app-footer text-center p-6 text-sm">
+
+        <p>
+            &copy; 2026 My Daily Tasks. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
